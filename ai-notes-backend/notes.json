@@ -1,0 +1,194 @@
+[
+  {
+    "title": "you",
+    "content": "i am",
+    "summary": "",
+    "tags": [],
+    "createdAt": "2025-12-10T02:43:22.212Z",
+    "id": "1765334602213",
+    "updatedAt": "2025-12-10T02:43:29.029Z"
+  },
+  {
+    "title": "kol",
+    "content": "you",
+    "summary": "",
+    "tags": [],
+    "createdAt": "2025-12-10T02:43:33.759Z",
+    "id": "1765334613760",
+    "updatedAt": "2025-12-10T02:43:41.247Z"
+  },
+  {
+    "title": "rgtb",
+    "content": "efgdsvsfklm,.v",
+    "summary": "",
+    "tags": [],
+    "createdAt": "2025-12-10T02:46:31.672Z",
+    "id": "1765334791673",
+    "updatedAt": "2025-12-10T02:46:36.747Z"
+  },
+  {
+    "title": "grocerries",
+    "content": "I need to purchase groceries to adhere to my dietary needs.",
+    "summary": "",
+    "tags": [],
+    "createdAt": "2025-12-10T02:52:14.134Z",
+    "id": "1765335134134",
+    "updatedAt": "2025-12-10T02:56:48.899Z"
+  },
+  {
+    "title": "angular",
+    "content": "Angular is a powerful front-end framework designed for scalable web applications using TypeScript, equipped with a comprehensive ecosystem for routing and state management. I offer tailored code, architecture, design guidance, and detailed support based on your project needs.\n[[typeScript]]",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#c3fadb",
+    "tasks": [
+      {
+        "text": "need ng modules",
+        "done": false
+      },
+      {
+        "text": "bootstrap",
+        "done": false
+      }
+    ],
+    "reminder": "2025-12-20T14:30",
+    "notebook": "hi",
+    "createdAt": "2025-12-10T07:02:49.304Z",
+    "id": "1765350169305",
+    "updatedAt": "2025-12-10T07:07:19.970Z"
+  },
+  {
+    "title": "angular ",
+    "content": "",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-10T07:19:31.028Z",
+    "id": "1765351171029",
+    "updatedAt": "2025-12-10T07:20:25.374Z"
+  },
+  {
+    "title": "",
+    "content": "",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-11T02:00:18.941Z",
+    "id": "1765418418941"
+  },
+  {
+    "title": "angular ",
+    "content": "",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-11T03:19:23.356Z",
+    "id": "1765423163357"
+  },
+  {
+    "title": "angular ",
+    "content": "Angular is a front end framework built for creating fast, scalable, and component driven web applications using TypeScript, and it gives you a full structured ecosystem with routing, forms, HTTP services, state management patterns, dependency injection, testing tools, and build optimization so you can build enterprise grade applications without stitching multiple libraries together.\n\nIf you tell me what exactly you want to build or what issue you are facing in Angular, I will give you direct code, architecture, UI design ideas, or full step by step guidance.",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-11T03:19:32.272Z",
+    "id": "1765423172273",
+    "updatedAt": "2025-12-11T03:21:05.275Z"
+  },
+  {
+    "title": "kotlin",
+    "content": "",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-11T03:55:42.405Z",
+    "id": "1765425342406",
+    "updatedAt": "2025-12-11T03:55:43.492Z"
+  },
+  {
+    "id": "note-import-1",
+    "title": "Imported Note 1",
+    "content": "Hello from backup",
+    "tags": [
+      "import"
+    ],
+    "createdAt": "2025-12-01T10:00:00Z",
+    "updatedAt": "2025-12-01T10:00:00Z"
+  },
+  {
+    "id": "note-import-2",
+    "title": "Imported Note 2",
+    "content": "Another note",
+    "tags": [
+      "backup"
+    ],
+    "createdAt": "2025-12-02T12:00:00Z",
+    "updatedAt": "2025-12-02T12:00:00Z"
+  },
+  {
+    "title": "data center technician ",
+    "content": "",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-15T18:10:10.867Z",
+    "embeddingCache": null,
+    "id": "1765822210868",
+    "updatedAt": "2025-12-15T18:54:08.560Z"
+  },
+  {
+    "title": "Ui",
+    "content": "Hi",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-16T01:47:22.507Z",
+    "embeddingCache": null,
+    "id": "1765849642510",
+    "updatedAt": "2025-12-16T01:47:44.016Z"
+  },
+  {
+    "title": "Exam",
+    "content": "Remind me on topics to remembered regarding exams.",
+    "summary": "",
+    "tags": [],
+    "pinned": false,
+    "color": "#ffffff",
+    "tasks": [],
+    "reminder": null,
+    "notebook": "General",
+    "createdAt": "2025-12-16T15:02:24.817Z",
+    "embeddingCache": null,
+    "id": "1765897344818",
+    "updatedAt": "2025-12-16T15:02:25.724Z"
+  }
+]

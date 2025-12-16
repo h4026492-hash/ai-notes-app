@@ -1,0 +1,274 @@
+<div class="settings-page">
+  <div class="settings-layout">
+    <aside class="settings-sidebar">
+      <div class="sidebar-header">
+        <h2>Settings</h2>
+        <span class="subtitle">Tailor your workspace</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">General</div>
+        <button (click)="setTab('ai')" [class.active]="activeTab === 'ai'">
+          <span class="icon">🤖</span>
+          <span class="label">AI Settings</span>
+        </button>
+        <button (click)="setTab('ui')" [class.active]="activeTab === 'ui'">
+          <span class="icon">🎨</span>
+          <span class="label">Appearance</span>
+        </button>
+        <button (click)="setTab('data')" [class.active]="activeTab === 'data'">
+          <span class="icon">💾</span>
+          <span class="label">Backup & Restore</span>
+        </button>
+        <button (click)="setTab('developer')" [class.active]="activeTab === 'developer'">
+          <span class="icon">🧰</span>
+          <span class="label">Developer Tools</span>
+        </button>
+        <button (click)="setTab('about')" [class.active]="activeTab === 'about'">
+          <span class="icon">ℹ️</span>
+          <span class="label">About</span>
+        </button>
+      </nav>
+    </aside>
+    <main class="settings-content">
+      <div class="settings-header">
+        <h1>{{ activeTab === 'ai' ? 'AI Settings' : activeTab === 'ui' ? 'Appearance' : activeTab === 'data' ? 'Backup & Restore' : activeTab === 'dev' ? 'Developer' : 'About' }}</h1>
+        <p>Customize your AI Notes experience</p>
+      </div>
+    
+    <!-- AI Settings Tab -->
+    <div *ngIf="activeTab === 'ai'" class="settings-section">
+      <h2>AI Configuration</h2>
+      
+      <div class="form-group">
+        <label>OpenAI API Key</label>
+        <div class="input-with-button">
+          <input 
+            [type]="showApiKey ? 'text' : 'password'" 
+            [(ngModel)]="settings.apiKey"
+            placeholder="sk-..."
+            class="api-key-input">
+          <button type="button" (click)="toggleApiKeyVisibility()" class="icon-btn">
+            {{ showApiKey ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        <small>Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a></small>
+      </div>
+
+      <div class="form-group">
+        <label>AI Model</label>
+        <select [(ngModel)]="settings.model">
+          <option value="gpt-4o-mini">GPT-4o Mini (Recommended)</option>
+          <option value="gpt-4o">GPT-4o</option>
+          <option value="gpt-4-turbo">GPT-4 Turbo</option>
+          <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <button (click)="testConnection()" [disabled]="testing" class="test-btn">
+          {{ testing ? 'Testing...' : 'Test Connection' }}
+        </button>
+        <span *ngIf="testResult" [class]="testResult.includes('✓') ? 'success' : 'error'">
+          {{ testResult }}
+        </span>
+      </div>
+
+      <h3>AI Features</h3>
+      <div class="feature-toggles">
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.summaries">
+            <span>AI Summaries</span>
+          </label>
+          <small>Generate concise summaries of your notes</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.autoTags">
+            <span>Auto-Tagging</span>
+          </label>
+          <small>Automatically suggest tags for notes</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.clustering">
+            <span>Note Clustering</span>
+          </label>
+          <small>Group similar notes automatically</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.smartLinks">
+            <span>Smart Linking</span>
+          </label>
+          <small>Detect related notes and build knowledge graph</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.semanticSearch">
+            <span>Semantic Search</span>
+          </label>
+          <small>Find notes by meaning, not just keywords</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.ragChat">
+            <span>RAG Chat</span>
+          </label>
+          <small>Chat with your notes using AI reasoning</small>
+        </div>
+
+        <div class="toggle-item">
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.features.weeklyDigest">
+            <span>Weekly Digest</span>
+          </label>
+          <small>Get weekly summaries and insights</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Settings Tab -->
+    <div *ngIf="activeTab === 'ui'" class="settings-section">
+      <h2>User Interface</h2>
+      
+      <div class="form-group">
+        <label>Theme</label>
+        <select [(ngModel)]="settings.ui.theme" (ngModelChange)="onThemeChange($event)">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="auto">Auto (System)</option>
+        </select>
+        <small class="text-secondary">Resolved: {{ resolvedTheme }}</small>
+      </div>
+
+      <div class="form-group">
+        <label>Accent Color</label>
+        <select [(ngModel)]="settings.ui.accent" (ngModelChange)="onAccentChange($event)">
+          <option value="purple">Purple</option>
+          <option value="blue">Blue</option>
+          <option value="teal">Teal</option>
+          <option value="orange">Orange</option>
+        </select>
+        <small class="text-secondary">Applied to buttons and highlights</small>
+      </div>
+
+      <div class="form-group">
+        <label>Font Size (px)</label>
+        <input type="number" [(ngModel)]="settings.ui.fontSize" min="12" max="20">
+      </div>
+
+      <div class="form-group">
+        <label>Editor Theme</label>
+        <select [(ngModel)]="settings.ui.editorTheme">
+          <option value="vs-dark">VS Dark</option>
+          <option value="vs-light">VS Light</option>
+          <option value="hc-black">High Contrast</option>
+        </select>
+      </div>
+
+      <div class="toggle-item">
+        <label>
+          <input type="checkbox" [(ngModel)]="settings.ui.autoSave">
+          <span>Auto-Save</span>
+        </label>
+        <small>Automatically save changes as you type</small>
+      </div>
+
+      <div class="toggle-item">
+        <label>
+          <input type="checkbox" [(ngModel)]="settings.ui.animations">
+          <span>UI Animations</span>
+        </label>
+        <small>Enable smooth transitions and animations</small>
+      </div>
+    </div>
+
+    <!-- Data Settings Tab -->
+    <div *ngIf="activeTab === 'data'" class="settings-section">
+      <h2>Backup & Restore</h2>
+      
+      <div class="backup-section">
+        <h3>Export Data</h3>
+        <div class="data-actions">
+          <button (click)="exportData()" class="action-btn">
+            📥 Export All Data
+          </button>
+          <small>Download all notes and settings as JSON</small>
+        </div>
+
+        <h3>Import Data</h3>
+        <div class="data-actions">
+          <input id="fileInput" type="file" accept=".json" (change)="importData($event)" style="display: none">
+          <button (click)="triggerFileInput()" [disabled]="importing" class="action-btn">
+            📤 {{ importing ? 'Importing...' : 'Import Backup' }}
+          </button>
+          <small>Restore notes and settings from a backup file</small>
+        </div>
+
+        <div *ngIf="backupMessage" class="backup-message" [class.success]="backupMessage.includes('✓')" [class.error]="backupMessage.includes('✗')">
+          {{ backupMessage }}
+        </div>
+      </div>
+
+      <h2>Data Management</h2>
+
+      <div class="storage-info">
+        <h3>Storage Usage</h3>
+        <div class="storage-bar">
+          <div class="storage-used" [style.width.%]="storageInfo.percentage"></div>
+        </div>
+        <p>{{ storageInfo.used }} MB of {{ storageInfo.total }} MB used</p>
+      </div>
+
+      <div class="danger-zone">
+        <h3>Danger Zone</h3>
+        <button (click)="resetSettings()" class="danger-btn">
+          ⚠️ Reset All Settings
+        </button>
+        <small>Reset all settings to default values</small>
+      </div>
+    </div>
+
+    <!-- Developer Settings Tab -->
+    <div *ngIf="activeTab === 'developer'" class="settings-section">
+      <h2>Developer Options</h2>
+      
+      <div class="toggle-item">
+        <label>
+          <input type="checkbox" [(ngModel)]="settings.developer.debugLogs">
+          <span>Debug Logs</span>
+        </label>
+        <small>Show detailed console logs for debugging</small>
+      </div>
+
+      <div class="toggle-item">
+        <label>
+          <input type="checkbox" [(ngModel)]="settings.developer.experimentalFeatures">
+          <span>Experimental Features</span>
+        </label>
+        <small>Enable beta features (may be unstable)</small>
+      </div>
+
+      <div class="app-info">
+        <h3>App Information</h3>
+        <p>Version: {{ appVersion }}</p>
+        <p>Build Date: {{ buildDate | date }}</p>
+        <button (click)="checkForUpdates()">Check for Updates</button>
+      </div>
+    </div>
+
+    </main>
+  </div>
+
+  <div class="settings-footer">
+    <button (click)="saveSettings()" [disabled]="saving" class="save-btn">
+      {{ saving ? 'Saving...' : 'Save Settings' }}
+    </button>
+  </div>
+</div>

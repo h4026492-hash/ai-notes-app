@@ -1,0 +1,41 @@
+<div class="graph-page">
+  <div class="graph-header">
+    <h1>Knowledge Graph</h1>
+    <p class="subtitle">Interactive visualization of your notes and their connections</p>
+  </div>
+
+  <div class="graph-controls">
+    <div class="legend">
+      <span class="legend-item">
+        <span class="legend-dot" style="background: #3b82f6;"></span>
+        <span>Notes</span>
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot" style="background: #7c3aed;"></span>
+        <span>Tagged Notes</span>
+      </span>
+      <span class="legend-item">
+        <span class="legend-line"></span>
+        <span>Smart Links</span>
+      </span>
+    </div>
+    
+    <div class="instructions">
+      <span>💡 Click node to open | Double-click to fit | Drag to pan | Scroll to zoom</span>
+    </div>
+  </div>
+
+  <div class="graph-wrapper">
+    <div #graphContainer class="graph-container" *ngIf="!loading && !error"></div>
+    
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Building knowledge graph...</p>
+    </div>
+
+    <div class="error-state" *ngIf="error">
+      <div class="error-icon">⚠️</div>
+      <p>{{ error }}</p>
+    </div>
+  </div>
+</div>

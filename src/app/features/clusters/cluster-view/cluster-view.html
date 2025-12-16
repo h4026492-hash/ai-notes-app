@@ -1,0 +1,161 @@
+<div class="clusters-container">
+
+  <!-- Header -->
+  <div class="clusters-header">
+    <div class="header-content">
+      <h1>🧩 Knowledge Graph</h1>
+      <p class="subtitle">AI-powered semantic clustering of your notes</p>
+    </div>
+    <button class="btn btn-primary" routerLink="/dashboard">Back to Dashboard</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Total Notes</div>
+      <div class="value">{{ clusterStats.totalNotes }}</div>
+      <div class="sub">across clusters</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="label">Clusters</div>
+      <div class="value">{{ clusterStats.totalClusters }}</div>
+      <div class="sub">semantic groups</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="label">Avg Cluster Size</div>
+      <div class="value">{{ clusterStats.averageClusterSize }}</div>
+      <div class="sub">notes per cluster</div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Analyzing notes and building semantic clusters...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && clusters.length === 0" class="empty-state">
+    <p>📝 No clusters found. Create some notes to see semantic relationships emerge!</p>
+  </div>
+
+  <!-- Network Visualization Area -->
+  <div *ngIf="!loading && clusters.length > 0" class="network-section">
+    
+    <!-- Visual Network Nodes (Grid Representation) -->
+    <div class="network-visualization">
+      <div 
+        class="cluster-node" 
+        *ngFor="let cluster of clusters"
+        [style.background-color]="cluster.color + '15'"
+        [style.border-color]="cluster.color"
+        [class.selected]="selectedCluster?.id === cluster.id"
+        (click)="selectCluster(cluster)"
+      >
+        <div class="node-header">
+          <div class="node-label">{{ cluster.cluster }}</div>
+          <div class="node-count">{{ cluster.size }}</div>
+        </div>
+        <div class="node-preview">
+          <span *ngFor="let note of cluster.notes.slice(0, 3); let last = last">
+            {{ note }}<span *ngIf="!last">, </span>
+          </span>
+          <span *ngIf="cluster.size > 3"> +{{ cluster.size - 3 }} more</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cluster Details Panel -->
+  <div *ngIf="selectedCluster && !loading" class="cluster-details">
+    
+    <div class="details-header">
+      <div class="details-title">
+        <div class="cluster-color-dot" [style.background-color]="selectedCluster.color"></div>
+        <h2>{{ selectedCluster.cluster }}</h2>
+      </div>
+      <button class="close-btn" (click)="selectCluster(selectedCluster)">✕</button>
+    </div>
+
+    <div class="details-content">
+      <div class="notes-in-cluster">
+        <h3>Notes in this cluster ({{ selectedCluster.notes.length }})</h3>
+        
+        <div class="note-list">
+          <div class="note-item" *ngFor="let note of selectedCluster.notes">
+            <div class="note-bullet">•</div>
+            <a [routerLink]="['/note-by-title', note]" class="note-link">
+              {{ note }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cluster-insights">
+        <h3>Cluster Stats</h3>
+        <div class="insight-item">
+          <span class="insight-label">Cluster Type:</span>
+          <span class="insight-value">{{ selectedCluster.cluster }}</span>
+        </div>
+        <div class="insight-item">
+          <span class="insight-label">Note Count:</span>
+          <span class="insight-value">{{ selectedCluster.size }} notes</span>
+        </div>
+        <div class="insight-item">
+          <span class="insight-label">Semantic Relevance:</span>
+          <span class="insight-value">High</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- All Clusters Expanded View -->
+  <div *ngIf="!loading && clusters.length > 0 && !selectedCluster" class="clusters-expanded">
+    
+    <h2 class="section-title">Cluster Details</h2>
+    
+    <div class="cluster-cards">
+      <div 
+        class="cluster-card" 
+        *ngFor="let cluster of clusters"
+        [style.border-left]="'4px solid ' + cluster.color"
+      >
+        
+        <div class="card-header">
+          <div class="card-title-row">
+            <div class="cluster-dot" [style.background-color]="cluster.color"></div>
+            <h3>{{ cluster.cluster }}</h3>
+          </div>
+          <div class="card-badge">{{ cluster.size }} notes</div>
+        </div>
+
+        <div class="card-content">
+          <p class="card-subtitle">Related notes:</p>
+          
+          <div class="notes-preview">
+            <a 
+              *ngFor="let note of cluster.notes.slice(0, 5)"
+              [routerLink]="['/note-by-title', note]"
+              class="note-tag"
+            >
+              {{ note }}
+            </a>
+            <span *ngIf="cluster.size > 5" class="more-count">+{{ cluster.size - 5 }} more</span>
+          </div>
+        </div>
+
+        <button class="card-action" (click)="selectCluster(cluster)">
+          View Details →
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+

@@ -1,0 +1,67 @@
+<div class="page-header fade-in">
+  <div class="header-left">
+    <h1>Notes</h1>
+    <p class="subtitle">{{ filteredNotes.length || 0 }} notes</p>
+  </div>
+  <button class="btn btn-primary" (click)="createNote()">+ New Note</button>
+</div>
+
+<div class="search-bar fade-in">
+  <input 
+    type="text"
+    class="search-input"
+    placeholder="Search notes..."
+    [(ngModel)]="search"
+    (input)="onSearch()"
+  />
+</div>
+
+<div class="filters fade-in">
+  <button class="filter" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">All</button>
+  <button class="filter" [class.active]="activeFilter === 'recent'" (click)="setFilter('recent')">Recent</button>
+  <button class="filter" [class.active]="activeFilter === 'favorites'" (click)="setFilter('favorites')">⭐ Favorites</button>
+</div>
+
+<div class="tag-filter-bar fade-in" *ngIf="allTags.length > 0">
+  <div class="tag-filter-label">Filter by tag:</div>
+  <div class="tag-filter-chips">
+    <span 
+      class="tag-filter-chip" 
+      [class.active]="selectedTag === tag"
+      *ngFor="let tag of allTags" 
+      (click)="filterByTag(tag)">
+      {{ tag }}
+    </span>
+  </div>
+</div>
+
+<div class="notes-grid fade-in" *ngIf="!loading && filteredNotes.length > 0">
+  <div class="note-card" *ngFor="let note of filteredNotes" (click)="open(note)">
+    <div class="note-header">
+      <h3 class="note-title">{{ note.title || 'Untitled' }}</h3>
+      <button class="note-ai-btn" (click)="runAi(note, $event)" [class.loading]="aiLoadingId === note.id">🤖</button>
+    </div>
+    
+    <p class="note-preview">{{ (note.content || '') | slice:0:100 }}...</p>
+    
+    <div class="note-meta" *ngIf="note.tags?.length">
+      <span class="tag" *ngFor="let tag of note.tags">{{ tag }}</span>
+    </div>
+    
+    <div class="note-footer">
+      <span class="note-date">{{ note.updatedAt | date:'short' }}</span>
+      <span class="pin" *ngIf="note.pinned">📌</span>
+    </div>
+  </div>
+</div>
+
+<div class="loading-grid fade-in" *ngIf="loading">
+  <div class="note-card skeleton" *ngFor="let i of [1,2,3,4,5,6]"></div>
+</div>
+
+<div class="empty-state fade-in" *ngIf="!loading && filteredNotes.length === 0">
+  <div class="empty-icon">🗒️</div>
+  <h2>No notes yet</h2>
+  <p>Create your first note to get started</p>
+  <button class="btn btn-primary" (click)="createNote()">Create Note</button>
+</div>

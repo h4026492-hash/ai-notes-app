@@ -1,0 +1,42 @@
+/* Batman Dark Knight Weekly Summary */
+
+mat-card {
+  background: var(--card-bg, #0a0a0a);
+  color: var(--text-color, #ffffff);
+  border: 1px solid var(--border-color, #333333);
+  border-top: 3px solid var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  transition: all 0.2s;
+  margin-bottom: 15px;
+}
+
+mat-card:hover {
+  border-top-color: var(--accent-color);
+  box-shadow: var(--glow-yellow);
+  transform: translateY(-2px);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--accent-color, #fdd835);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--accent-blue, #4fc3f7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(79, 195, 247, 0.2);
+  padding-bottom: 8px;
+}
+
+h4 {
+  color: var(--accent-color, #fdd835);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}

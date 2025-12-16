@@ -1,0 +1,33 @@
+/* Batman Dark Knight Notebook Sidebar */
+
+.mat-nav-list {
+  padding: 0;
+}
+
+.mat-list-item {
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  color: var(--text-color);
+}
+
+.mat-list-item:hover {
+  background: rgba(79, 195, 247, 0.1);
+  border-left-color: var(--accent-blue);
+  box-shadow: inset 0 0 10px rgba(79, 195, 247, 0.05);
+  transform: translateX(4px);
+}
+
+.mat-list-item.active {
+  background: rgba(253, 216, 53, 0.08);
+  border-left-color: var(--accent-color);
+  box-shadow: var(--glow-yellow);
+}
+
+.mat-icon {
+  margin-right: 10px;
+  color: var(--accent-blue);
+}

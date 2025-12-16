@@ -1,0 +1,20 @@
+<div class="chat-container">
+  <div class="chat-log">
+    <div class="msg" *ngFor="let m of messages" [class.user]="m.role === 'user'" [class.ai]="m.role === 'ai'">
+      <span class="bubble">{{ m.text }}</span>
+    </div>
+    <div class="msg ai" *ngIf="loading">
+      <span class="bubble">Thinking...</span>
+    </div>
+  </div>
+
+  <div class="chat-input-row">
+    <input
+      class="chat-input"
+      [(ngModel)]="chatText"
+      placeholder="Ask AI about this note..."
+      (keydown.enter)="sendChat()"
+    />
+    <button class="send-btn" (click)="sendChat()">Send</button>
+  </div>
+</div>

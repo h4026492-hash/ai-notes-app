@@ -1,0 +1,84 @@
+<div class="dashboard fade-in">
+
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1>Dashboard</h1>
+      <p class="subtitle">Your productivity at a glance</p>
+    </div>
+    <div class="quick-actions">
+      <button class="btn btn-primary" routerLink="/edit">+ New Note</button>
+      <button class="btn btn-secondary" routerLink="/tasks">Tasks</button>
+      <button class="btn btn-secondary" routerLink="/clusters">Clusters</button>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid fade-in">
+    <div class="stat-card">
+      <div class="stat-icon">📝</div>
+      <div class="stat-label">Total Notes</div>
+      <div class="stat-value">{{ totalNotes || 0 }}</div>
+      <div class="stat-sub">Notes created</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">Tasks</div>
+      <div class="stat-value">{{ totalTasks || 0 }}</div>
+      <div class="stat-sub">{{ completedTasks || 0 }} completed</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🤖</div>
+      <div class="stat-label">AI Actions</div>
+      <div class="stat-value">{{ aiActions || 0 }}</div>
+      <div class="stat-sub">Total AI uses</div>
+    </div>
+  </div>
+
+  <!-- Recent Section -->
+  <div class="section-container fade-in">
+    <div class="section-header">
+      <h2>Recent Notes</h2>
+      <button class="btn btn-secondary" routerLink="/">View All</button>
+    </div>
+
+    <div class="notes-preview-grid">
+      <div class="note-card" *ngFor="let note of recentNotes" (click)="open(note)">
+        <h3 class="note-title">{{ note.title || 'Untitled' }}</h3>
+        <p class="note-snippet">{{ (note.content || '') | slice:0:80 }}...</p>
+        <div class="note-footer">
+          <span class="date">{{ note.updatedAt | date:'short' }}</span>
+          <span class="tags" *ngIf="note.tags?.length">{{ note.tags.length }} tags</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!recentNotes || recentNotes.length === 0">
+      <p>No notes yet. Create your first note to get started.</p>
+    </div>
+  </div>
+
+  <!-- Activity Timeline -->
+  <div class="section-container fade-in">
+    <div class="section-header">
+      <h2>Activity</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item" *ngFor="let item of activity">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">{{ item.event }}</div>
+          <div class="timeline-time">{{ item.time | date:'short' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!activity || activity.length === 0">
+      <p>No activity yet. Start creating notes to build your timeline.</p>
+    </div>
+  </div>
+
+</div>

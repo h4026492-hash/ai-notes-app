@@ -1,0 +1,134 @@
+<div class="tasks-container fade-in">
+
+  <!-- Header -->
+  <div class="tasks-header">
+    <div class="header-left">
+      <h1>Tasks</h1>
+      <p class="subtitle">{{ totalTasks }} total · {{ completedCount }} completed</p>
+    </div>
+    <button class="btn btn-secondary" routerLink="/dashboard">← Dashboard</button>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid fade-in">
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-label">Pending</div>
+      <div class="stat-value">{{ pendingCount }}</div>
+      <div class="stat-sub">tasks to complete</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">Completed</div>
+      <div class="stat-value">{{ completedCount }}</div>
+      <div class="stat-sub">tasks done</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-label">Completion</div>
+      <div class="stat-value">{{ completionRate || 0 }}%</div>
+      <div class="stat-sub">progress</div>
+    </div>
+  </div>
+
+  <!-- Quick Add Task -->
+  <div class="quick-add fade-in">
+    <input 
+      type="text" 
+      class="task-input"
+      placeholder="Add a new task..."
+      [(ngModel)]="newTaskText"
+      (keyup.enter)="addNewTask()"
+    />
+    <button class="btn btn-primary" (click)="addNewTask()">+ Add</button>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="search-filters fade-in">
+    <div class="search-box">
+      <input 
+        type="text"
+        class="search-input"
+        placeholder="Search tasks..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch(searchQuery)"
+      />
+    </div>
+    
+    <div class="filter-buttons">
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter === 'all'"
+        (click)="setFilter('all')"
+      >
+        All
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter === 'pending'"
+        (click)="setFilter('pending')"
+      >
+        Pending
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter === 'completed'"
+        (click)="setFilter('completed')"
+      >
+        Completed
+      </button>
+    </div>
+  </div>
+
+  <!-- Tasks List -->
+  <div class="tasks-list fade-in">
+    <!-- Loading Skeletons -->
+    <div *ngIf="loading" class="skeleton-list">
+      <div class="task-skeleton" *ngFor="let s of [1,2,3]"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && filteredTasks.length === 0" class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h3>No tasks yet</h3>
+      <p>Create a task to stay organized</p>
+    </div>
+
+    <!-- Task Items -->
+    <div class="task-item" *ngFor="let task of filteredTasks; let i = index" [class.done]="task.done">
+      <div class="task-check">
+        <input 
+          type="checkbox" 
+          [checked]="task.done"
+          (change)="toggleTask(task, i)"
+          class="task-checkbox"
+        />
+      </div>
+
+      <div class="task-details">
+        <div class="task-title" [class.completed]="task.done">{{ task.text }}</div>
+        
+        <div class="task-metadata">
+          <span class="note-link" (click)="goToNote(task.noteId)" *ngIf="task.noteId">
+            📌 {{ task.noteTitle }}
+          </span>
+          
+          <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+            {{ task.priority }}
+          </span>
+
+          <span class="due-date" *ngIf="task.dueDate">
+            📅 {{ task.dueDate | date:'MMM dd' }}
+          </span>
+        </div>
+      </div>
+
+      <button class="delete-btn" (click)="deleteTask(i)" title="Delete task">
+        ✕
+      </button>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,33 @@
+<div class="ai-panel">
+  <div class="ai-panel-header">
+    <div>
+      <div class="eyebrow">AI Assistant</div>
+      <div class="title">Context-aware help</div>
+    </div>
+    <button class="btn-icon" (click)="closePanel()">×</button>
+  </div>
+
+  <div class="ai-actions">
+    <button class="btn" (click)="summarize()" [disabled]="loading">Summarize</button>
+    <button class="btn" (click)="suggest()" [disabled]="loading">Suggest Links</button>
+    <button class="btn" (click)="embed()" [disabled]="loading">Embed</button>
+    <button class="btn" (click)="cluster()" [disabled]="loading">Cluster</button>
+  </div>
+
+  <textarea
+    class="input"
+    [(ngModel)]="inputText"
+    placeholder="Optional: paste any text to guide AI (used when note content is empty)"
+  ></textarea>
+
+  <div class="output" [class.loading]="loading">
+    <div class="spinner" *ngIf="loading"></div>
+    <pre *ngIf="!loading && result">{{ result }}</pre>
+    <pre *ngIf="!loading && !result">No output yet.</pre>
+  </div>
+
+  <div class="chat-wrapper">
+    <div class="eyebrow">Chat about this note</div>
+    <app-ai-chat [note]="note"></app-ai-chat>
+  </div>
+</div>

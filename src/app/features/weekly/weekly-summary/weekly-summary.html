@@ -1,0 +1,32 @@
+<div class="page-container">
+  <div class="page-header toolbar-primary">
+    <h1 class="neon-text-blue">📊 Weekly Summary</h1>
+  </div>
+
+  <div class="page-content">
+  
+  <mat-card style="margin-bottom:20px;">
+    <div style="padding:20px;">
+      <h2>Your Week at a Glance</h2>
+      <div *ngIf="loading" style="text-align:center;">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>{{ summary }}</p>
+      </div>
+      <div *ngIf="!loading" style="white-space:pre-wrap;">
+        {{ summary }}
+      </div>
+    </div>
+  </mat-card>
+
+  <h3 style="margin-top:20px;">Notes Used for Summary (Last 7 Days)</h3>
+
+  <div *ngIf="weekNotes.length === 0" style="padding:20px;">
+    No notes found for the past week.
+  </div>
+
+  <mat-card *ngFor="let n of weekNotes" style="margin-bottom:10px; padding:15px;">
+    <h4 style="margin:0 0 10px 0;">{{ n.title }}</h4>
+    <p style="margin:0; color:#666;">{{ n.content | slice:0:200 }}...</p>
+  </mat-card>
+
+</div>

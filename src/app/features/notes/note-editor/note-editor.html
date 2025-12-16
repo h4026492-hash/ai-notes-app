@@ -1,0 +1,123 @@
+<div class="editor-container fade-in">
+
+  <!-- Header with Title & Actions -->
+  <div class="editor-header">
+    <input
+      class="title-input"
+      [(ngModel)]="note.title"
+      placeholder="Untitled note"
+    />
+    
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="delete()">🗑️ Delete</button>
+      <button class="btn btn-primary" (click)="save()">✓ Save</button>
+    </div>
+  </div>
+
+  <!-- Meta Info -->
+  <div class="editor-meta">
+    <span class="meta-label">Created</span>
+    <span>{{ note.createdAt | date:'short' }}</span>
+    <span class="meta-label">Updated</span>
+    <span>{{ note.updatedAt | date:'short' }}</span>
+  </div>
+
+  <!-- Main Content -->
+  <textarea
+    class="content-input"
+    [(ngModel)]="note.content"
+    placeholder="Start typing your note..."
+    (input)="onContentChange()"
+  ></textarea>
+
+  <!-- Save Status -->
+  <span class="save-status">{{ saveStatus }}</span>
+
+  <!-- Tags Section -->
+  <div class="tags-section">
+    <div class="section-label">Tags</div>
+    <div class="tag-editor">
+      <input
+        #tagInput
+        class="tag-input"
+        placeholder="Add tag and press Enter..."
+        (keydown.enter)="addTag($event)"
+      />
+      <div class="tags-container">
+        <span class="tag editable" *ngFor="let tag of note.tags">
+          {{ tag }}
+          <button class="tag-remove" (click)="removeTag(tag)">×</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Actions Bar -->
+  <div class="ai-actions-bar fade-in">
+    <div class="ai-label">🤖 AI Assistant</div>
+    <div class="action-chips">
+      <button class="chip" (click)="aiSummarize()" title="Get a summary of your note">
+        <span class="icon">⚡</span>
+        <span>Summarize</span>
+      </button>
+      <button class="chip" (click)="aiSuggestLinks()" title="Find related notes">
+        <span class="icon">🔗</span>
+        <span>Smart Links</span>
+      </button>
+      <button class="chip" (click)="aiCluster()" title="Find similar notes">
+        <span class="icon">🎯</span>
+        <span>Clusters</span>
+      </button>
+      <button class="chip" (click)="aiAutoTag()" title="Suggest tags automatically">
+        <span class="icon">✨</span>
+        <span>Auto-Tag</span>
+      </button>
+      <button class="chip" (click)="aiReminder()" title="Set an AI reminder">
+        <span class="icon">🔔</span>
+        <span>Reminder</span>
+      </button>
+      <button class="chip" (click)="toggleAI()" [class.active]="showAI">
+        <span class="icon">{{ showAI ? '✕' : '💬' }}</span>
+        <span>{{ showAI ? 'Hide AI' : 'AI Panel' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Reminder Input -->
+  <div class="reminder-section" *ngIf="aiReminderText">
+    <input 
+      class="reminder-input" 
+      [(ngModel)]="aiReminderText" 
+      placeholder="Set reminder text..." 
+    />
+    <span class="reminder-status">{{ reminderDate || 'No reminder set' }}</span>
+  </div>
+
+  <!-- AI Panel - Collapsible -->
+  <div class="ai-panel" *ngIf="showAI" [@slideIn]>
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">AI Context</h3>
+        <p class="panel-subtitle">{{ aiLoading ? 'Analyzing...' : 'Results below' }}</p>
+      </div>
+      <button class="close-btn" (click)="toggleAI()">✕</button>
+    </div>
+
+    <div class="panel-content">
+      <div class="output-area" [class.loading]="aiLoading">
+        <div class="spinner" *ngIf="aiLoading"></div>
+        <div class="output-text" *ngIf="!aiLoading">
+          <pre *ngIf="aiResult">{{ aiResult }}</pre>
+          <p class="placeholder" *ngIf="!aiResult">Select an AI action above to see results here</p>
+        </div>
+      </div>
+
+      <!-- Chat Section -->
+      <div class="chat-section">
+        <div class="chat-label">💭 Chat about this note</div>
+        <app-ai-chat [note]="note"></app-ai-chat>
+      </div>
+    </div>
+  </div>
+
+</div>

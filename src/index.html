@@ -4,10 +4,38 @@
   <meta charset="utf-8">
   <title>AiNotesApp</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
   <app-root></app-root>
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('ai-notes-theme');
+          if (saved) {
+            var theme = saved;
+            if (theme === 'auto') {
+              var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+              theme = prefersDark ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+          var accent = localStorage.getItem('ai-notes-accent');
+          if (accent) {
+            var map = {
+              blue: '#3b82f6',
+              purple: '#7c3aed',
+              teal: '#14b8a6',
+              orange: '#f59e0b'
+            };
+            var color = map[accent] || '#7c3aed';
+            document.documentElement.style.setProperty('--accent', color);
+          }
+        } catch (e) {}
+      })();
+    </script>
 </body>
 </html>

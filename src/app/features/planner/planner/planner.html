@@ -1,0 +1,123 @@
+<div class="planner-page">
+  
+  <!-- Header -->
+  <header class="planner-header">
+    <div class="header-content">
+      <h1>📅 Planner</h1>
+      <p class="subtitle">Your AI-powered daily and weekly dashboard</p>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading your planner...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error && !loading">
+    <span class="error-icon">⚠️</span>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Planner Grid -->
+  <div class="planner" *ngIf="!loading && !error">
+
+    <!-- Today's Notes -->
+    <section class="panel today-panel">
+      <h2>📝 Today</h2>
+      <div class="panel-content">
+        <div *ngIf="dailyNotes.length === 0" class="empty-state">
+          <p>No notes created today</p>
+          <small>Start writing to see your daily progress</small>
+        </div>
+        <div *ngFor="let note of dailyNotes" class="note-card" (click)="openNote(note)">
+          <strong class="note-title">{{ note.title || 'Untitled' }}</strong>
+          <p class="note-preview">{{ (note.content || '').substring(0, 120) }}{{ note.content?.length > 120 ? '...' : '' }}</p>
+          <div class="note-meta">
+            <span *ngIf="note.tags && note.tags.length > 0" class="tags">
+              <span *ngFor="let tag of note.tags.slice(0, 3)" class="tag">{{ tag }}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Summary -->
+    <section class="panel summary-panel">
+      <h2>📊 Weekly Summary</h2>
+      <div class="panel-content">
+        <p class="summary-text">{{ weekly.weekSummary || 'No summary available' }}</p>
+        <div class="summary-stats" *ngIf="weekly.notesCount">
+          <div class="stat">
+            <span class="stat-value">{{ weekly.notesCount }}</span>
+            <span class="stat-label">Notes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ weekly.topics?.length || 0 }}</span>
+            <span class="stat-label">Topics</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ weekly.todos?.length || 0 }}</span>
+            <span class="stat-label">Actions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section class="panel topics-panel">
+      <h3>🧩 Topics This Week</h3>
+      <div class="panel-content">
+        <div *ngIf="weekly.topics && weekly.topics.length === 0" class="empty-state">
+          <p>No topics identified yet</p>
+        </div>
+        <div *ngFor="let topic of weekly.topics" class="topic-item">
+          <div class="topic-header">
+            <strong class="topic-label">{{ topic.label }}</strong>
+            <span class="topic-count">{{ topic.count }} notes</span>
+          </div>
+          <p class="topic-summary">{{ topic.summary }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Items -->
+    <section class="panel actions-panel">
+      <h3>✓ Action Items</h3>
+      <div class="panel-content">
+        <div *ngIf="weekly.todos && weekly.todos.length === 0" class="empty-state">
+          <p>No action items found</p>
+        </div>
+        <ul class="action-list">
+          <li *ngFor="let todo of weekly.todos" class="action-item">
+            <span class="checkbox">☐</span>
+            <span class="todo-text">{{ todo }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Week Sentiment -->
+    <section class="panel sentiment-panel">
+      <h3>💭 Week Sentiment</h3>
+      <div class="panel-content">
+        <div class="sentiment-display">
+          <span class="sentiment-emoji">{{ getSentimentEmoji() }}</span>
+          <span class="sentiment-label">{{ getSentimentLabel() }}</span>
+        </div>
+        <p class="sentiment-description" *ngIf="weekly.sentimentScore === 1">
+          Your week has been productive and positive
+        </p>
+        <p class="sentiment-description" *ngIf="weekly.sentimentScore === 0">
+          Your week has been balanced and steady
+        </p>
+        <p class="sentiment-description" *ngIf="weekly.sentimentScore === -1">
+          Consider reviewing challenging areas
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+</div>

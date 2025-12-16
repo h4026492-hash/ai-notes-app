@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  frontend:
+    build: .
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  backend:
+    build: ./ai-notes-backend
+    environment:
+      - PORT=5000
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN}
+      - MONGODB_URI=${MONGODB_URI}
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+
+volumes:
+  mongo-data:

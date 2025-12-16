@@ -1,0 +1,82 @@
+<div class="command-palette-overlay" *ngIf="isOpen" (click)="close()">
+  <div class="command-palette-container" (click)="$event.stopPropagation()">
+    <div class="command-header">
+      <span class="terminal-prompt">🦇 BATCOMPUTER TERMINAL</span>
+      <span class="terminal-hint">Ctrl+K to toggle</span>
+    </div>
+
+    <!-- Quick Actions HUD -->
+    <div class="quick-actions" *ngIf="showQuickActions">
+      <div class="action" (click)="quickAction('/edit')">
+        <span class="action-icon">📝</span>
+        <span class="action-label">New Note</span>
+      </div>
+      <div class="action" (click)="quickAction('/dashboard')">
+        <span class="action-icon">📊</span>
+        <span class="action-label">Dashboard</span>
+      </div>
+      <div class="action" (click)="quickAction('/clusters')">
+        <span class="action-icon">🧠</span>
+        <span class="action-label">AI Clusters</span>
+      </div>
+      <div class="action" (click)="quickAction('/calendar')">
+        <span class="action-icon">📆</span>
+        <span class="action-label">Calendar</span>
+      </div>
+    </div>
+
+    <div class="command-search-wrapper">
+      <span class="search-icon">></span>
+      <input 
+        type="text" 
+        class="command-input"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Type a command or natural language..."
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- AI Result Display -->
+    <div class="ai-output" *ngIf="aiResult || aiLoading">
+      <div class="ai-output-header">
+        <span class="neon-text">🤖 AI Response</span>
+        <button class="close-ai" (click)="clearAIResult()">×</button>
+      </div>
+      <p class="ai-output-text" *ngIf="aiLoading">Thinking with AI...</p>
+      <p class="ai-output-text" *ngIf="!aiLoading">{{ aiResult }}</p>
+    </div>
+
+    <div class="command-results">
+      <div class="command-category" *ngFor="let category of getCategories()">
+        <div class="category-title">{{ category }}</div>
+        <div 
+          *ngFor="let cmd of getCommandsByCategory(category); let i = index"
+          class="command-item"
+          [class.selected]="isSelected(cmd)"
+          (mouseenter)="selectCommand(getGlobalIndex(cmd))"
+          (click)="executeCommand(cmd)"
+        >
+          <span class="command-icon">{{ cmd.icon }}</span>
+          <div class="command-details">
+            <div class="command-name">{{ cmd.name }}</div>
+            <div class="command-description">{{ cmd.description }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="filteredCommands.length === 0 && !aiResult" class="no-results">
+        <p>⚠️ No commands found</p>
+        <p class="no-results-hint">Press Enter to process as natural language command</p>
+        <p class="no-results-example">Try: "create note about workout" or "open dashboard"</p>
+      </div>
+    </div>
+
+    <div class="command-footer">
+      <span>↑↓ Navigate</span>
+      <span>↵ Execute</span>
+      <span>Esc Close</span>
+      <span *ngIf="commandHistory.length > 0">{{ commandHistory.length }} in history</span>
+    </div>
+  </div>
+</div>

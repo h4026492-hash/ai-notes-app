@@ -1,0 +1,10 @@
+<mat-nav-list>
+  <mat-list-item (click)="selectNotebook('All')">
+    <mat-icon>home</mat-icon>
+    <span>All Notes</span>
+  </mat-list-item>
+  <mat-list-item *ngFor="let nb of notebooks" (click)="selectNotebook(nb)">
+    <mat-icon>folder</mat-icon>
+    <span>{{ nb }}</span>
+  </mat-list-item>
+</mat-nav-list>

@@ -1,0 +1,47 @@
+<div class="page-container">
+  <div class="page-header toolbar-primary">
+    <h1 class="neon-text-blue">📆 Calendar View</h1>
+  </div>
+
+  <div class="page-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <button mat-button (click)="prevMonth()">Prev</button>
+    <h2>{{ months[currentMonth] }} {{ currentYear }}</h2>
+    <button mat-button (click)="nextMonth()">Next</button>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="day-name" *ngFor="let d of dayNames">
+      {{ d }}
+    </div>
+
+    <div 
+      class="day-cell" 
+      *ngFor="let day of daysInMonth" 
+      (click)="selectDay(day)"
+      [class.today]="isToday(day)"
+      [class.empty]="day.empty"
+    >
+      <div class="date-number" *ngIf="!day.empty">{{ day.date }}</div>
+
+      <div class="note-dot" *ngIf="!day.empty && day.notes.length > 0"></div>
+      <div class="task-dot" *ngIf="!day.empty && day.tasks.length > 0"></div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedDay" style="margin-top:30px; padding:20px; background:rgba(79, 195, 247, 0.05); border:1px solid rgba(79, 195, 247, 0.2); border-radius:8px;">
+    <h3>📌 Notes for {{ selectedDay.fullDate }}</h3>
+    <div *ngIf="selectedDay.notes.length === 0" style="color:#999;">No notes on this date.</div>
+    <mat-card *ngFor="let n of selectedDay.notes" style="margin-bottom:10px; padding:10px; background:var(--card-bg); border:1px solid rgba(79, 195, 247, 0.2);">
+      <h4 style="margin:0 0 8px 0;">{{ n.title }}</h4>
+      <p style="margin:0; font-size:13px; color:#555;">{{ n.content.length > 100 ? (n.content | slice:0:100) + '...' : n.content }}</p>
+    </mat-card>
+
+    <h3 style="margin-top:20px;">✅ Tasks for {{ selectedDay.fullDate }}</h3>
+    <div *ngIf="selectedDay.tasks.length === 0" style="color:#999;">No tasks on this date.</div>
+    <mat-card *ngFor="let t of selectedDay.tasks" style="margin-bottom:10px; padding:10px; background:var(--card-bg); border:1px solid rgba(79, 195, 247, 0.2);">
+      <p style="margin:0; font-size:13px;"><strong>{{ t.noteTitle }}:</strong> {{ t.text }}</p>
+    </mat-card>
+  </div>
+
+</div>

@@ -1,0 +1,81 @@
+/* Batman Dark Knight Calendar View */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.day-name {
+  font-weight: bold;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.day-cell {
+  background: #0d0d0d;
+  padding: 10px;
+  min-height: 80px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.day-cell:not(.empty):hover {
+  background: #1a1a1a;
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-2px);
+}
+
+.day-cell.today {
+  border: 2px solid var(--accent-color);
+  background: rgba(253, 216, 53, 0.08);
+  font-weight: bold;
+  box-shadow: var(--glow-yellow);
+}
+
+.day-cell.empty {
+  background: transparent;
+  cursor: default;
+  border-color: transparent;
+}
+
+.date-number {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: var(--accent-color);
+}
+
+.note-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  box-shadow: 0 0 6px var(--accent-blue);
+}
+
+.task-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff4444;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  box-shadow: 0 0 6px #ff4444;
+}

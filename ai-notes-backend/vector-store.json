@@ -1,0 +1,88 @@
+{
+  "version": "1",
+  "builtAt": "2025-12-11T14:11:37.236Z",
+  "noteCount": 13,
+  "embeddedCount": 10,
+  "failedCount": 0,
+  "vectors": {
+    "1765334602213": {
+      "title": "you",
+      "embedding": [],
+      "contentPreview": "i am",
+      "indexedAt": "2025-12-11T14:11:35.209Z"
+    },
+    "1765334613760": {
+      "title": "kol",
+      "embedding": [],
+      "contentPreview": "you",
+      "indexedAt": "2025-12-11T14:11:35.305Z"
+    },
+    "1765334791673": {
+      "title": "rgtb",
+      "embedding": [],
+      "contentPreview": "efgdsvsfklm,.v",
+      "indexedAt": "2025-12-11T14:11:36.487Z"
+    },
+    "1765335134134": {
+      "title": "grocerries",
+      "embedding": [],
+      "contentPreview": "I need to purchase groceries to adhere to my dietary needs.",
+      "indexedAt": "2025-12-11T14:11:36.637Z"
+    },
+    "1765350169305": {
+      "title": "angular",
+      "embedding": [],
+      "contentPreview": "Angular is a powerful front-end framework designed for scalable web applications using TypeScript, equipped with a comprehensive ecosystem for routing and state management. I offer tailored code, arch",
+      "indexedAt": "2025-12-11T14:11:36.749Z"
+    },
+    "1765351171029": {
+      "title": "angular ",
+      "embedding": [],
+      "contentPreview": "angular ",
+      "indexedAt": "2025-12-11T14:11:36.886Z"
+    },
+    "1765418418941": {
+      "title": "",
+      "embedding": [],
+      "contentPreview": "",
+      "indexedAt": "2025-12-11T14:11:36.886Z"
+    },
+    "1765423163357": {
+      "title": "angular ",
+      "embedding": [],
+      "contentPreview": "angular ",
+      "indexedAt": "2025-12-11T14:11:36.997Z"
+    },
+    "1765423172273": {
+      "title": "angular ",
+      "embedding": [],
+      "contentPreview": "Angular is a front end framework built for creating fast, scalable, and component driven web applications using TypeScript, and it gives you a full structured ecosystem with routing, forms, HTTP servi",
+      "indexedAt": "2025-12-11T14:11:37.114Z"
+    },
+    "1765425342406": {
+      "title": "kotlin",
+      "embedding": [],
+      "contentPreview": "kotlin",
+      "indexedAt": "2025-12-11T14:11:37.236Z"
+    },
+    "1765822210868": {
+      "title": "data center technician ",
+      "embedding": [],
+      "contentPreview": "data center technician ",
+      "indexedAt": "2025-12-15T18:54:09.104Z"
+    },
+    "1765849642510": {
+      "title": "Ui",
+      "embedding": [],
+      "contentPreview": "Hi",
+      "indexedAt": "2025-12-16T01:47:44.234Z"
+    },
+    "1765897344818": {
+      "title": "Exam",
+      "embedding": [],
+      "contentPreview": "Remind me on topics to remembered regarding exams.",
+      "indexedAt": "2025-12-16T15:02:25.885Z"
+    }
+  },
+  "updatedAt": "2025-12-16T15:02:25.885Z"
+}

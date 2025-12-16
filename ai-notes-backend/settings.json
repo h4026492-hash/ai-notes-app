@@ -1,0 +1,24 @@
+{
+  "model": "gpt-4o-mini",
+  "features": {
+    "summaries": true,
+    "autoTags": true,
+    "clustering": true,
+    "smartLinks": true,
+    "semanticSearch": true,
+    "ragChat": true,
+    "weeklyDigest": true
+  },
+  "ui": {
+    "theme": "dark",
+    "fontSize": 14,
+    "editorTheme": "vs-dark",
+    "autoSave": true,
+    "animations": true
+  },
+  "developer": {
+    "debugLogs": false,
+    "experimentalFeatures": false
+  },
+  "updatedAt": "2025-12-11T23:08:27.919Z"
+}

@@ -1,0 +1,320 @@
+/* ==============================================
+   SHARED BATMAN CYBER ANIMATIONS & EFFECTS
+   ============================================== */
+
+/* Cyber Grid Background Overlay */
+.cyber-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(79, 195, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 195, 247, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 1;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Enhanced Button Effects */
+.cyber-button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--accent-blue) !important;
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1), rgba(10, 10, 10, 0.9)) !important;
+  color: var(--accent-color) !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(79, 195, 247, 0.3);
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(79, 195, 247, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.cyber-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.cyber-button:hover {
+  border-color: var(--accent-color) !important;
+  box-shadow: 
+    0 0 20px rgba(79, 195, 247, 0.6),
+    0 0 40px rgba(253, 216, 53, 0.4);
+  transform: translateY(-2px);
+}
+
+.cyber-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.cyber-button:hover::after {
+  left: 100%;
+}
+
+/* Data Stream Effect */
+.data-stream {
+  position: relative;
+  overflow: hidden;
+}
+
+.data-stream::before {
+  content: '01010101 11001100 10101010';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  color: rgba(79, 195, 247, 0.1);
+  line-height: 1.2;
+  overflow: hidden;
+  animation: dataFlow 10s linear infinite;
+  pointer-events: none;
+  word-wrap: break-word;
+}
+
+@keyframes dataFlow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* Matrix Rain Effect for Cards */
+.matrix-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.matrix-rain::before {
+  content: '0 1 0 1 1 0 1 0';
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  color: var(--accent-blue);
+  font-size: 12px;
+  animation: matrixFall 3s linear infinite;
+}
+
+@keyframes matrixFall {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+*:hover > .matrix-rain {
+  opacity: 0.3;
+}
+
+/* Glitch Button Effect */
+.glitch-btn {
+  position: relative;
+  animation: glitchButton 5s infinite;
+}
+
+@keyframes glitchButton {
+  0%, 98% { transform: translate(0); }
+  99% { transform: translate(-2px, 2px); }
+  100% { transform: translate(2px, -2px); }
+}
+
+/* Pulsing Ring Effect */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent-color);
+  border-radius: inherit;
+  transform: translate(-50%, -50%);
+  animation: pulseRing 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  opacity: 0;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Hexagon Border Animation */
+.hex-border {
+  position: relative;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.hex-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, var(--accent-blue), var(--accent-color));
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  z-index: -1;
+  animation: hexRotate 4s linear infinite;
+}
+
+@keyframes hexRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Energy Beam Effect */
+.energy-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.energy-beam::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(79, 195, 247, 0.8),
+    transparent);
+  transform: skewX(-20deg);
+  animation: energyBeam 3s infinite;
+}
+
+@keyframes energyBeam {
+  0% { left: -20%; }
+  100% { left: 120%; }
+}
+
+/* Holographic Shimmer */
+.holo-shimmer {
+  position: relative;
+  background: linear-gradient(135deg,
+    transparent 0%,
+    rgba(79, 195, 247, 0.1) 25%,
+    transparent 50%,
+    rgba(253, 216, 53, 0.1) 75%,
+    transparent 100%);
+  background-size: 400% 400%;
+  animation: holoShimmer 4s ease infinite;
+}
+
+@keyframes holoShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Scan Line Animation */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--accent-blue),
+    transparent);
+  box-shadow: 0 0 10px var(--accent-blue);
+  animation: scanLine 2s linear infinite;
+}
+
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* Digital Noise Effect */
+@keyframes digitalNoise {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+}
+
+.digital-noise {
+  position: relative;
+}
+
+.digital-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="n"><feTurbulence baseFrequency="0.9" numOctaves="3"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.05"/></svg>');
+  animation: digitalNoise 0.5s infinite;
+  pointer-events: none;
+}
+
+/* Corner Accent Lines */
+.corner-accents {
+  position: relative;
+}
+
+.corner-accents::before,
+.corner-accents::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-blue);
+}
+
+.corner-accents::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-accents::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}

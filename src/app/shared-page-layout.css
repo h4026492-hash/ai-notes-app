@@ -1,0 +1,254 @@
+/* Shared Page Layout Styles */
+
+/* All pages container */
+.page-container {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Page header toolbar */
+.page-header {
+  background: linear-gradient(90deg, rgba(79, 195, 247, 0.08), rgba(253, 216, 53, 0.08));
+  border-bottom: 2px solid var(--accent-blue);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(79, 195, 247, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.page-header h1,
+.page-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent-blue);
+}
+
+/* Page content wrapper */
+.page-content {
+  padding: 0 20px 40px 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Card sections */
+.content-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Toolbar styling for pages */
+.toolbar-primary {
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.05), rgba(79, 195, 247, 0.05));
+  border-bottom: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+}
+
+/* Consistent spacing */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card-item {
+  transition: all 0.3s ease;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+}
+
+/* Action buttons area */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-color));
+  border: 2px solid var(--accent-blue);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(79, 195, 247, 0.2);
+}
+
+.action-btn:hover {
+  box-shadow: 0 8px 25px rgba(79, 195, 247, 0.4);
+  transform: scale(1.05);
+}
+
+/* Empty state styling */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 16px;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Filter section */
+.filter-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-section mat-form-field {
+  min-width: 250px;
+}
+
+/* Responsive layouts */
+@media (max-width: 768px) {
+  .page-container {
+    min-height: calc(100vh - 56px);
+  }
+
+  .page-content {
+    padding: 0 12px 30px 12px;
+  }
+
+  .page-header h1,
+  .page-header h2 {
+    font-size: 18px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .filter-section {
+    flex-direction: column;
+  }
+
+  .filter-section mat-form-field {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .page-content {
+    padding: 0 12px 20px 12px;
+  }
+
+  .toolbar-primary {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Hologram card enhancement */
+.hologram-card {
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.05), rgba(253, 216, 53, 0.05));
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.2), transparent);
+  animation: shimmer 3s infinite;
+  pointer-events: none;
+}
+
+.hologram-card:hover {
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1), rgba(253, 216, 53, 0.1));
+  border-color: var(--accent-blue);
+  box-shadow: 0 8px 30px rgba(79, 195, 247, 0.2);
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Loading state */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(79, 195, 247, 0.3);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
